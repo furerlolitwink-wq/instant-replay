@@ -1,0 +1,39 @@
+name: Windows release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare embedded FFmpeg
+        shell: pwsh
+        run: |
+          $zip = "$env:RUNNER_TEMP/ffmpeg.zip"
+          $build = 'ffmpeg-9.1-essentials_build'
+          curl.exe -fsSL --retry 3 "https://www.gyan.dev/ffmpeg/builds/packages/$build.zip" -o $zip
+          if ((Get-FileHash $zip).Hash -ne 'B9BBBB3ACECE000CBEEC994F856649354E52C773807841E78908374B24D658FD') { throw 'FFmpeg checksum mismatch' }
+          Expand-Archive $zip -DestinationPath $env:RUNNER_TEMP
+          "INSTANT_REPLAY_FFMPEG=$env:RUNNER_TEMP/$build/bin/ffmpeg.exe" >> $env:GITHUB_ENV
+      - name: Test and build
+        shell: pwsh
+        run: |
+          cargo test --release --locked
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cargo build --release --locked
+      - name: Publish Windows executable
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $notes = (Get-Content .github/release.md -Raw).Replace('{tag}', $tag)
+          $notes | gh release create $tag target/release/instant-replay.exe --verify-tag --title "Instant Replay $tag — Windows x64" --notes-file -
