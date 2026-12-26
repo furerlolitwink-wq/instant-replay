@@ -1,5 +1,9 @@
 # Instant Replay
 
+## [Скачать для Windows x64 — instant-replay.exe](https://github.com/furerlolitwink-wq/instant-replay/releases/latest/download/instant-replay.exe)
+
+Установка не нужна. На [странице релиза](https://github.com/furerlolitwink-wq/instant-replay/releases/latest) выберите **Assets → instant-replay.exe**. Архивы **Source code** содержат исходники. Для NVIDIA и Intel сначала [настройте кодировщик](#запуск).
+
 **Сначала сыграйте. Потом решите, что сохранить.**
 
 Instant Replay для Windows сохраняет **последние 15–60 секунд игры** по одной горячей клавише. Выиграли раунд в одиночку, заметили редкий баг или хотите разобрать ошибку? Нажмите **Alt+F10** прямо в игре — получите один MP4 с системным звуком. Уведомление подтвердит сохранение, не переключая фокус с игры.
@@ -26,7 +30,7 @@ Instant Replay захватывает кадры через Windows Desktop Dupl
 2. Выберите монитор, длительность и качество, затем запустите запись.
 3. Дождитесь заполнения буфера и нажмите **Alt+F10**. Клип появится в `clips` рядом с EXE. Сочетание можно изменить в окне приложения.
 
-По умолчанию используется AMD AMF. Для NVIDIA или Intel скопируйте `config.example.toml` в `config.toml` рядом с EXE и укажите соответственно `h264_nvenc` или `h264_qsv` в `encoder`. Если файл уже существует, измените только этот параметр. Перезапустите приложение.
+По умолчанию используется AMD AMF. Для NVIDIA или Intel сохраните [config.example.toml](https://raw.githubusercontent.com/furerlolitwink-wq/instant-replay/main/config.example.toml) как `config.toml` рядом с EXE и укажите соответственно `h264_nvenc` или `h264_qsv` в `encoder`. Если файл уже существует, измените только этот параметр. Перезапустите приложение.
 
 ## Сборка из исходников
 
