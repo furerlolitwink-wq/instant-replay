@@ -1,0 +1,49 @@
+# Rust and local dependencies
+/target/
+/vendor/
+node_modules/
+.cache/
+__pycache__/
+*.exe
+*.dll
+*.pdb
+
+# Local settings and credentials (keep .cargo/config.toml)
+/config.toml
+/config.toml.*
+.env
+.env.*
+!.env.example
+/.cargo/credentials*
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+
+# Recordings and diagnostics
+clips/
+buffer/
+*.mp4
+*.mkv
+*.log
+*.out
+*.err
+*.dmp
+*.tmp
+*.bak
+*.swp
+*~
+
+# Local design drafts, editors and operating systems
+/design-preview.html
+/DESIGN.md
+/instant-replay*.png
+.opencode/
+.idea/
+.vscode/
+.vs/
+.DS_Store
+Thumbs.db
+Desktop.ini

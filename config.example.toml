@@ -1,0 +1,7 @@
+# Скопируйте в config.toml рядом с instant-replay.exe.
+encoder = "h264_amf" # AMD: h264_amf, NVIDIA: h264_nvenc, Intel: h264_qsv
+replay_seconds = 30
+hotkey = "Alt+F10"
+system_audio = true
+output_dir = "clips"
+dark_theme = true
